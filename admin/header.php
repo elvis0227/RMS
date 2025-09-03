@@ -213,11 +213,6 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
-                <li class="nav-item <?php echo (basename($_SERVER['PHP_SELF']) == 'visitors.php') ? 'active' : ''; ?>">
-                    <a class="nav-link" href="visitors.php">
-                        <i class="fas fa-users mr-2"></i>Visitors List
-                    </a>
-                </li>
                 <li class="nav-item <?php echo (basename($_SERVER['PHP_SELF']) == 'owner.php') ? 'active' : ''; ?>">
                     <a class="nav-link" href="owner.php">
                         <i class="fas fa-user-tie mr-2"></i>Owner List
@@ -232,7 +227,7 @@
 
             <ul class="navbar-nav ml-auto">
                 <li class="nav-item">
-                    <a class="nav-link logout" href="session_destory.php">
+                    <a class="nav-link logout" href="index.php">
                         <i class="fas fa-sign-out-alt mr-2"></i>Logout
                     </a>
                 </li>

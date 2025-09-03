@@ -42,160 +42,188 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #4b6584;      /* Muted blue */
-            --secondary-color: #778ca3;     /* Soft gray-blue */
-            --accent-color: #a5b1c2;        /* Light gray-blue */
-            --background: #f5f6fa;          /* Very light gray */
-            --text-color: #2f3542;          /* Dark gray */
-            --error-color: #ee5253;         /* Soft red */
-            --success-color: #10ac84;       /* Soft green */
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --accent-color: #60a5fa;
+            --background: #f8fafc;
+            --text-color: #1e293b;
+            --error-color: #ef4444;
+            --success-color: #10b981;
+            --card-bg: rgba(255, 255, 255, 0.9);
         }
 
         body {
             min-height: 100vh;
-            background-color: var(--background);
-            background-image: 
-                radial-gradient(#778ca3 0.5px, transparent 0.5px),
-                radial-gradient(#778ca3 0.5px, var(--background) 0.5px);
-            background-size: 20px 20px;
-            background-position: 0 0, 10px 10px;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            padding: 2rem 1rem;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 1rem;
             color: var(--text-color);
+            position: relative;
+            overflow: hidden;
         }
 
-        body::before {
-            content: '';
+        /* Animated Background */
+        .background-animation {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.7),
-                rgba(245, 246, 250, 0.8)
-            );
             z-index: 0;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                rgba(37, 99, 235, 0.1),
+                rgba(59, 130, 246, 0.1),
+                rgba(96, 165, 250, 0.1)
+            );
+            transform-origin: 50% 48%;
+            border-radius: 43%;
+            animation: drift 15000ms infinite linear;
+            opacity: 0.3;
+        }
+
+        .wave-two {
+            animation: drift 25000ms infinite linear;
+            opacity: 0.1;
+            background: linear-gradient(45deg,
+                rgba(96, 165, 250, 0.1),
+                rgba(37, 99, 235, 0.1),
+                rgba(59, 130, 246, 0.1)
+            );
+        }
+
+        @keyframes drift {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         .login-container {
             width: 100%;
-            max-width: 420px;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(75, 101, 132, 0.1);
+            max-width: 450px;
             position: relative;
-            overflow: hidden;
-            animation: containerAppear 0.6s ease-out;
-            backdrop-filter: blur(10px);
             z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
         }
 
-        @keyframes containerAppear {
-            from { 
-                opacity: 0;
-                transform: translateY(20px);
-            }
+        @keyframes fadeInUp {
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) rotateX(5deg);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15);
         }
 
         .welcome-text {
             text-align: center;
-            margin-bottom: 2rem;
-            animation: welcomeText 0.6s ease-out 0.3s both;
-        }
-
-        @keyframes welcomeText {
-            from { 
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            margin-bottom: 2.5rem;
+            transform: translateZ(30px);
         }
 
         .welcome-text h1 {
-            color: var(--primary-color);
-            font-size: 2rem;
-            font-weight: 600;
+            color: var(--text-color);
+            font-size: 2.5rem;
+            font-weight: 700;
             margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { opacity: 0.8; }
+            to { opacity: 1; text-shadow: 0 0 20px rgba(37, 99, 235, 0.5); }
         }
 
         .welcome-text p {
-            color: var(--secondary-color);
-            font-size: 1rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 1.1rem;
         }
 
         .form-group {
             margin-bottom: 1.5rem;
             position: relative;
-            animation: formItems 0.6s ease-out 0.4s both;
-        }
-
-        @keyframes formItems {
-            from {
-                opacity: 0;
-                transform: translateX(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            transform: translateZ(20px);
         }
 
         .form-control {
-            height: 52px;
-            border: 2px solid #e8ecf1;
-            border-radius: 12px;
-            padding: 0.75rem 1rem 0.75rem 3rem;
-            font-size: 1rem;
-            transition: all 0.3s ease;
+            width: 100%;
+            height: 60px;
             background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(203, 213, 225, 0.5);
+            border-radius: 16px;
+            padding: 0 1.5rem 0 3rem;
+            font-size: 1rem;
             color: var(--text-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
         .form-control:focus {
             border-color: var(--primary-color);
-            background: white;
-            box-shadow: 0 0 0 4px rgba(75, 101, 132, 0.1);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            transform: scale(1.02);
         }
 
         .form-group i {
             position: absolute;
-            left: 1rem;
+            left: 1.2rem;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--secondary-color);
+            color: var(--text-color);
+            opacity: 0.5;
             transition: all 0.3s ease;
+            font-size: 1.2rem;
         }
 
         .form-control:focus + i {
             color: var(--primary-color);
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
         }
 
         .btn-login {
             width: 100%;
-            height: 52px;
+            height: 60px;
             background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
             border: none;
-            border-radius: 12px;
+            border-radius: 16px;
             color: white;
-            font-size: 1rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            transform: translateZ(10px);
         }
 
         .btn-login::before {
@@ -208,7 +236,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
             background: linear-gradient(
                 90deg,
                 transparent,
-                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0.3),
                 transparent
             );
             transition: 0.5s;
@@ -219,101 +247,140 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         }
 
         .btn-login:hover {
-            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(75, 101, 132, 0.15);
+            transform: translateY(-2px) translateZ(10px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
         }
 
         .error-message {
-            background: rgba(238, 82, 83, 0.1);
-            color: var(--error-color);
+            background: rgba(239, 68, 68, 0.1);
             border-left: 4px solid var(--error-color);
             padding: 1rem;
-            border-radius: 8px;
+            border-radius: 12px;
             margin-bottom: 1.5rem;
-            font-size: 0.9rem;
             display: flex;
             align-items: center;
+            gap: 0.75rem;
+            animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+            transform: translateZ(20px);
         }
 
         @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
+            10%, 90% { transform: translateX(-1px) translateZ(20px); }
+            20%, 80% { transform: translateX(2px) translateZ(20px); }
+            30%, 50%, 70% { transform: translateX(-4px) translateZ(20px); }
+            40%, 60% { transform: translateX(4px) translateZ(20px); }
         }
 
-        .error-message i {
-            margin-right: 0.5rem;
-            font-size: 1.1rem;
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
         }
 
-        .decoration {
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: linear-gradient(45deg, 
-                rgba(75, 101, 132, 0.1), 
-                rgba(119, 140, 163, 0.1)
-            );
+        .loading-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--primary-color);
+            border-top: 3px solid transparent;
             border-radius: 50%;
-            z-index: 0;
+            animation: spin 1s linear infinite;
         }
 
-        .decoration-1 {
-            top: -100px;
-            right: -100px;
-            animation: float 6s ease-in-out infinite;
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
 
-        .decoration-2 {
-            bottom: -100px;
-            left: -100px;
-            animation: float 8s ease-in-out infinite reverse;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            50% { transform: translate(10px, 10px) rotate(5deg); }
-        }
-
-        .form-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        @media (max-width: 480px) {
-            body {
-                background-size: 15px 15px;
-            }
-
-            .login-container {
+        /* Responsive Design */
+        @media (max-width: 640px) {
+            .card {
                 padding: 2rem;
                 margin: 1rem;
             }
+
+            .welcome-text h1 {
+                font-size: 2rem;
+            }
+
+            .form-control {
+                height: 54px;
+            }
+
+            .btn-login {
+                height: 54px;
+            }
+
         }
 
-        /* Add smooth scrolling */
-        html {
-            scroll-behavior: smooth;
+        @media (max-width: 480px) {
+            .card {
+                padding: 1.5rem;
+            }
+
+            .welcome-text h1 {
+                font-size: 1.75rem;
+            }
+
+            .welcome-text p {
+                font-size: 1rem;
+            }
         }
 
-        /* Optional: Add a subtle animation to the background */
-        @keyframes backgroundMove {
-            0% { background-position: 0 0; }
-            100% { background-position: 20px 20px; }
-        }
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #0f172a;
+                --text-color: #e2e8f0;
+                --card-bg: rgba(30, 41, 59, 0.9);
+            }
 
-        body {
-            animation: backgroundMove 20s linear infinite;
+            body {
+                background: linear-gradient(135deg, #1e293b, #0f172a);
+            }
+
+            .form-control {
+                background: rgba(30, 41, 59, 0.8);
+                border-color: rgba(148, 163, 184, 0.2);
+                color: #e2e8f0;
+            }
+
+            .form-control:focus {
+                background: rgba(30, 41, 59, 0.95);
+            }
+
+            .error-message {
+                background: rgba(239, 68, 68, 0.2);
+            }
         }
     </style>
 </head>
 <body>
+    <div class="background-animation">
+        <div class="wave"></div>
+        <div class="wave wave-two"></div>
+    </div>
+
+    <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+
     <div class="login-container">
-        <div class="decoration decoration-1"></div>
-        <div class="decoration decoration-2"></div>
-        
-        <div class="form-content">
+        <div class="card">
             <div class="welcome-text">
                 <h1>Welcome Back!</h1>
                 <p>Please sign in to access your owner portal</p>
@@ -326,7 +393,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                 </div>
             <?php endif; ?>
 
-            <form action="index.php" method="post">
+            <form id="loginForm" action="index.php" method="post">
                 <div class="form-group">
                     <input type="text" 
                            name="Owner" 
@@ -347,15 +414,117 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                 </div>
 
                 <button type="submit" class="btn btn-login">
-                    Sign In
+                    <span>Sign In</span>
                     <i class="fas fa-arrow-right ml-2"></i>
                 </button>
             </form>
         </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            const card = document.querySelector('.card');
+            const inputs = document.querySelectorAll('.form-control');
+            const loadingOverlay = document.querySelector('.loading-overlay');
+
+            // 3D Card Effect
+            document.addEventListener('mousemove', (e) => {
+                if (window.innerWidth > 768) {
+                    const { left, top, width, height } = card.getBoundingClientRect();
+                    const x = (e.clientX - left) / width;
+                    const y = (e.clientY - top) / height;
+                    
+                    const tiltX = (y - 0.5) * 10;
+                    const tiltY = (x - 0.5) * 10;
+                    
+                    card.style.transform = `
+                        perspective(1000px)
+                        rotateX(${-tiltX}deg)
+                        rotateY(${tiltY}deg)
+                        translateZ(10px)
+                    `;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+            });
+
+            // Input Animations
+            inputs.forEach(input => {
+                const formGroup = input.parentElement;
+                
+                input.addEventListener('focus', () => {
+                    formGroup.style.transform = 'scale(1.02) translateZ(30px)';
+                });
+
+                input.addEventListener('blur', () => {
+                    formGroup.style.transform = 'scale(1) translateZ(20px)';
+                });
+
+                // Validate on input
+                input.addEventListener('input', () => {
+                    if (input.value) {
+                        input.classList.add('is-valid');
+                    } else {
+                        input.classList.remove('is-valid');
+                    }
+                });
+            });
+
+            // Form Submission Animation
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Show loading overlay
+                loadingOverlay.classList.add('show');
+
+                // Validate form
+                const isValid = Array.from(inputs).every(input => input.value.trim() !== '');
+                
+                if (!isValid) {
+                    loadingOverlay.classList.remove('show');
+                    inputs.forEach(input => {
+                        if (!input.value.trim()) {
+                            input.classList.add('is-invalid');
+                            input.parentElement.style.animation = 'shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both';
+                            setTimeout(() => {
+                                input.parentElement.style.animation = '';
+                            }, 500);
+                        }
+                    });
+                    return;
+                }
+
+                // Simulate loading (remove in production)
+                setTimeout(() => {
+                    loginForm.submit();
+                }, 1500);
+            });
+
+            // Remove invalid state on focus
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.classList.remove('is-invalid');
+                });
+            });
+
+            // Optional: Add parallax effect to background waves
+            document.addEventListener('mousemove', (e) => {
+                const waves = document.querySelectorAll('.wave');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+
+                waves.forEach((wave, index) => {
+                    const speed = index + 1;
+                    wave.style.transform = `
+                        rotate(${index * 45}deg)
+                        translate(${x * 10 * speed}px, ${y * 10 * speed}px)
+                    `;
+                });
+            });
+        });
+    </script>
 </body>
 </html>
