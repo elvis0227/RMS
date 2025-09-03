@@ -1,11 +1,11 @@
 <?php include('header.php')?>
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Code 掃描器 - 訪客管理系統</title>
+    <title>QR Code Scanner - Visitor Management System</title>
     <script src="https://unpkg.com/html5-qrcode/html5-qrcode.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -276,8 +276,8 @@
 <body>
     <div class="container fade-in">
         <div class="header">
-            <h1><i class="fas fa-qrcode"></i> QR Code 掃描器</h1>
-            <p>掃描訪客 QR Code 進行驗證</p>
+            <h1><i class="fas fa-qrcode"></i> QR Code Scanner</h1>
+            <p>Scan visitor QR Code for verification</p>
         </div>
 
         <div class="scanner-section">
@@ -285,61 +285,59 @@
         </div>
 
         <div class="manual-input">
-            <h3><i class="fas fa-keyboard"></i> 手動輸入</h3>
+            <h3><i class="fas fa-keyboard"></i> Manual Input</h3>
             <div class="input-group">
-                <input type="text" id="manualCode" placeholder="請輸入訪客代碼..." maxlength="50">
+                <input type="text" id="manualCode" placeholder="Please enter visitor code..." maxlength="50">
                 <button class="btn btn-primary" onclick="validateManualCode()">
-                    <i class="fas fa-check"></i> 驗證
+                    <i class="fas fa-check"></i> Verify
                 </button>
             </div>
         </div>
 
         <div class="controls">
             <button class="btn btn-secondary" onclick="toggleScanner()" id="toggleBtn">
-                <i class="fas fa-camera"></i> 開啟/關閉掃描器
+                <i class="fas fa-camera"></i> Toggle Scanner
             </button>
             <button class="btn btn-secondary" onclick="clearHistory()">
-                <i class="fas fa-trash"></i> 清除歷史
+                <i class="fas fa-trash"></i> Clear History
             </button>
         </div>
 
         <div class="result-section result-default" id="resultSection">
             <div class="loading" id="loading">
                 <div class="spinner"></div>
-                <span>驗證中...</span>
+                <span>Verifying...</span>
             </div>
-            <div id="result">請掃描 QR Code 或手動輸入訪客代碼</div>
+            <div id="result">Please scan the QR Code or manually enter the visitor code</div>
         </div>
 
         <div class="history-section" id="historySection" style="display: none;">
-            <h3><i class="fas fa-history"></i> 掃描歷史</h3>
+            <h3><i class="fas fa-history"></i> Scan History</h3>
             <div id="historyList"></div>
         </div>
     </div>
 
     <script>
-        // 全局變量
+        // Global variables
         let html5QrcodeScanner = null;
         let isScannerActive = false;
         let scanHistory = JSON.parse(localStorage.getItem('scanHistory') || '[]');
 
-        // 初始化頁面
+        // Initialize on page load
         document.addEventListener('DOMContentLoaded', function() {
             initializeScanner();
             loadHistory();
             setupEventListeners();
         });
 
-        // 設置事件監聽器
+        // Set up event listeners
         function setupEventListeners() {
-            // 手動輸入框 Enter 鍵支持
             document.getElementById('manualCode').addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') {
                     validateManualCode();
                 }
             });
 
-            // 手動輸入框實時驗證
             document.getElementById('manualCode').addEventListener('input', function(e) {
                 const value = e.target.value.trim();
                 if (value.length > 0) {
@@ -350,7 +348,7 @@
             });
         }
 
-        // 初始化掃描器
+        // Initialize scanner
         function initializeScanner() {
             try {
                 html5QrcodeScanner = new Html5QrcodeScanner(
@@ -366,12 +364,12 @@
                 isScannerActive = true;
                 updateToggleButton();
             } catch (error) {
-                console.error('掃描器初始化失敗:', error);
-                showResult('掃描器初始化失敗，請檢查攝像頭權限', 'error');
+                console.error('Failed to initialize scanner:', error);
+                showResult('Failed to initialize scanner. Please check camera permissions.', 'error');
             }
         }
 
-        // 切換掃描器狀態
+        // Toggle scanner state
         function toggleScanner() {
             if (isScannerActive) {
                 stopScanner();
@@ -380,91 +378,80 @@
             }
         }
 
-        // 啟動掃描器
+        // Start scanner
         function startScanner() {
             if (html5QrcodeScanner) {
                 try {
                     html5QrcodeScanner.render(onScanSuccess, onScanError);
                     isScannerActive = true;
                     updateToggleButton();
-                    showResult('掃描器已啟動，請將 QR Code 對準攝像頭', 'info');
+                    showResult('Scanner started. Please point QR Code at the camera.', 'info');
                 } catch (error) {
-                    console.error('啟動掃描器失敗:', error);
-                    showResult('啟動掃描器失敗，請檢查攝像頭權限', 'error');
+                    console.error('Failed to start scanner:', error);
+                    showResult('Failed to start scanner. Please check camera permissions.', 'error');
                 }
             }
         }
 
-        // 停止掃描器
+        // Stop scanner
         function stopScanner() {
             if (html5QrcodeScanner && isScannerActive) {
                 try {
                     html5QrcodeScanner.clear();
                     isScannerActive = false;
                     updateToggleButton();
-                    showResult('掃描器已停止', 'info');
+                    showResult('Scanner stopped', 'info');
                 } catch (error) {
-                    console.error('停止掃描器失敗:', error);
+                    console.error('Failed to stop scanner:', error);
                 }
             }
         }
 
-        // 更新切換按鈕文字
+        // Update toggle button text
         function updateToggleButton() {
             const btn = document.getElementById('toggleBtn');
             const icon = btn.querySelector('i');
             if (isScannerActive) {
-                btn.innerHTML = '<i class="fas fa-stop"></i> 停止掃描器';
+                btn.innerHTML = '<i class="fas fa-stop"></i> Stop Scanner';
             } else {
-                btn.innerHTML = '<i class="fas fa-camera"></i> 啟動掃描器';
+                btn.innerHTML = '<i class="fas fa-camera"></i> Start Scanner';
             }
         }
 
-        // 掃描成功處理函數
+        // On successful scan
         function onScanSuccess(decodedText, decodedResult) {
-            console.log("掃描到的數據:", decodedText);
-            
-            // 停止掃描器避免重複掃描
+            console.log("Scanned data:", decodedText);
             stopScanner();
-            
-            // 顯示載入狀態
             showLoading(true);
-            
-            // 驗證掃描結果
             validateQRCode(decodedText, 'scan');
         }
 
-        // 掃描錯誤處理函數
+        // On scan error
         function onScanError(errorMessage) {
-            // 靜默處理，不顯示錯誤信息
-            console.log('掃描錯誤:', errorMessage);
+            console.log('Scan error:', errorMessage);
         }
 
-        // 手動驗證代碼
+        // Validate manual input
         function validateManualCode() {
             const manualCode = document.getElementById('manualCode').value.trim();
-            
             if (!manualCode) {
-                showResult('請輸入訪客代碼', 'error');
+                showResult('Please enter a visitor code', 'error');
                 document.getElementById('manualCode').focus();
                 return;
             }
-
             if (manualCode.length < 3) {
-                showResult('訪客代碼長度不足', 'error');
+                showResult('Visitor code is too short', 'error');
                 return;
             }
-
             showLoading(true);
             validateQRCode(manualCode, 'manual');
         }
 
-        // 驗證 QR Code
+        // Validate QR Code
         function validateQRCode(code, source = 'unknown') {
             try {
                 let visitorCode = code;
-                
-                // 嘗試解析 JSON 格式的 QR Code
+
                 try {
                     const parsedData = JSON.parse(code);
                     if (Array.isArray(parsedData)) {
@@ -473,13 +460,11 @@
                         visitorCode = parsedData.visitor_code;
                     }
                 } catch (jsonError) {
-                    // 如果不是 JSON 格式，直接使用原始代碼
                     visitorCode = code;
                 }
 
-                console.log("提取的訪客代碼:", visitorCode);
+                console.log("Extracted visitor code:", visitorCode);
 
-                // 發送數據到後端驗證
                 fetch('validate.php', { 
                     method: 'POST',
                     headers: {
@@ -497,10 +482,9 @@
                     showLoading(false);
                     
                     if (data.status === 'success') {
-                        showResult(`✅ 驗證成功！訪客：${data.visitor.name}`, 'success');
+                        showResult(`✅ Verification successful! Visitor: ${data.visitor.name}`, 'success');
                         addToHistory(visitorCode, 'success', data.visitor.name, source);
-                        
-                        // 3秒後跳轉到顯示頁面
+
                         setTimeout(() => {
                             window.location.href = `display.html?visitor_code=${encodeURIComponent(visitorCode)}`;
                         }, 3000);
@@ -511,47 +495,40 @@
                 })
                 .catch(error => {
                     showLoading(false);
-                    console.error('驗證 QR Code 時發生錯誤:', error);
-                    showResult('❌ 驗證失敗，請檢查網路連接或稍後再試', 'error');
-                    addToHistory(code, 'error', '網路錯誤', source);
+                    console.error('Error verifying QR Code:', error);
+                    showResult('❌ Verification failed. Please check your internet connection or try again later.', 'error');
+                    addToHistory(code, 'error', 'Network error', source);
                 });
 
             } catch (error) {
                 showLoading(false);
-                console.error("處理 QR Code 時發生錯誤:", error);
-                showResult('❌ 無效的 QR Code 格式', 'error');
-                addToHistory(code, 'error', '格式錯誤', source);
+                console.error("Error processing QR Code:", error);
+                showResult('❌ Invalid QR Code format', 'error');
+                addToHistory(code, 'error', 'Format error', source);
             }
         }
 
-        // 顯示結果
+        // Show result
         function showResult(message, type = 'default') {
             const resultSection = document.getElementById('resultSection');
             const resultDiv = document.getElementById('result');
-            
-            // 移除所有狀態類
             resultSection.className = 'result-section';
-            
-            // 添加對應的狀態類
             resultSection.classList.add(`result-${type}`);
-            
-            // 設置消息
             resultDiv.textContent = message;
-            
-            // 如果是錯誤或成功消息，3秒後恢復默認狀態
+
             if (type === 'error' || type === 'success') {
                 setTimeout(() => {
                     resultSection.className = 'result-section result-default';
-                    resultDiv.textContent = '請掃描 QR Code 或手動輸入訪客代碼';
+                    resultDiv.textContent = 'Please scan the QR Code or manually enter the visitor code';
                 }, 5000);
             }
         }
 
-        // 顯示/隱藏載入狀態
+        // Show/hide loading state
         function showLoading(show) {
             const loading = document.getElementById('loading');
             const result = document.getElementById('result');
-            
+
             if (show) {
                 loading.style.display = 'flex';
                 result.style.display = 'none';
@@ -561,72 +538,67 @@
             }
         }
 
-        // 添加到歷史記錄
+        // Add to history
         function addToHistory(code, status, message, source) {
             const historyItem = {
                 code: code,
                 status: status,
                 message: message,
                 source: source,
-                timestamp: new Date().toLocaleString('zh-TW')
+                timestamp: new Date().toLocaleString('en-US')
             };
-            
+
             scanHistory.unshift(historyItem);
-            
-            // 限制歷史記錄數量
             if (scanHistory.length > 20) {
                 scanHistory = scanHistory.slice(0, 20);
             }
-            
-            // 保存到本地存儲
+
             localStorage.setItem('scanHistory', JSON.stringify(scanHistory));
-            
-            // 更新歷史顯示
             loadHistory();
         }
 
-        // 載入歷史記錄
+        // Load scan history
         function loadHistory() {
             const historySection = document.getElementById('historySection');
             const historyList = document.getElementById('historyList');
-            
+
             if (scanHistory.length === 0) {
                 historySection.style.display = 'none';
                 return;
             }
-            
+
             historySection.style.display = 'block';
-            
+
             historyList.innerHTML = scanHistory.map(item => `
                 <div class="history-item ${item.status}">
                     <div>
                         <strong>${item.code}</strong><br>
                         <small>${item.message}</small><br>
-                        <small>來源: ${item.source === 'scan' ? '掃描' : '手動輸入'}</small>
+                        <small>Source: ${item.source === 'scan' ? 'Scan' : 'Manual Input'}</small>
                     </div>
                     <div class="history-time">${item.timestamp}</div>
                 </div>
             `).join('');
         }
 
-        // 清除歷史記錄
+        // Clear scan history
         function clearHistory() {
-            if (confirm('確定要清除所有掃描歷史記錄嗎？')) {
+            if (confirm('Are you sure you want to clear all scan history?')) {
                 scanHistory = [];
                 localStorage.removeItem('scanHistory');
                 loadHistory();
-                showResult('歷史記錄已清除', 'info');
+                showResult('Scan history has been cleared', 'info');
             }
         }
 
-        // 頁面卸載時停止掃描器
+        // Stop scanner on page unload
         window.addEventListener('beforeunload', function() {
             if (isScannerActive) {
                 stopScanner();
             }
         });
 
-        // 自動啟動掃描器
+        // Auto start scanner
         setTimeout(() => {
             if (!isScannerActive) {
                 startScanner();
