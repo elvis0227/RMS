@@ -204,6 +204,13 @@ if (!isset($_SESSION['owner_id'])) {
                         Apply Visitors
                     </a>
                 </li>
+            <li class="nav-item">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'QRCodeVerify.php' ? 'active' : ''; ?>" 
+                       href="QRCodeVerify.php">
+                        <i class="fas fa-qrcode"></i> 
+                        QR Code Verify
+                    </a>
+                </li>
             </ul>
 
             <ul class="navbar-nav ml-auto">
